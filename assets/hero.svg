@@ -1,0 +1,46 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071310"/>
+      <stop offset="1" stop-color="#0F1E1A"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(250 100) rotate(35) scale(420 260)">
+      <stop stop-color="#3DDC84" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#3DDC84" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 520) rotate(35) scale(420 260)">
+      <stop stop-color="#FF8B5E" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FF8B5E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#glowA)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#glowB)"/>
+  <g opacity="0.18">
+    <path d="M0 120H1280M0 220H1280M0 320H1280M0 420H1280M0 520H1280" stroke="#C5FFF0"/>
+    <path d="M120 0V640M260 0V640M400 0V640M540 0V640M680 0V640M820 0V640M960 0V640M1100 0V640" stroke="#C5FFF0"/>
+  </g>
+  <rect x="74" y="78" width="1132" height="484" rx="26" fill="#101B18" fill-opacity="0.84" stroke="#28423A"/>
+  <text x="118" y="150" fill="#8DB2A7" font-family="Segoe UI, Arial, sans-serif" font-size="24" letter-spacing="5">CLAUDE CODE × 9ROUTER CONTROL CENTER</text>
+  <text x="118" y="240" fill="#F3FFF8" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="700">Auto fallback when you’re broke.</text>
+  <text x="118" y="322" fill="#F3FFF8" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="700">Advanced lanes when you’re serious.</text>
+  <text x="118" y="388" fill="#8DB2A7" font-family="Segoe UI, Arial, sans-serif" font-size="28">Run Claude Code through 9router with a desktop UI, a local web UI, account sync,</text>
+  <text x="118" y="424" fill="#8DB2A7" font-family="Segoe UI, Arial, sans-serif" font-size="28">and practical presets that make /model usable again.</text>
+  <rect x="118" y="474" width="230" height="54" rx="27" fill="#32C96D"/>
+  <text x="157" y="509" fill="#08120D" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">9Router Auto</text>
+  <rect x="366" y="474" width="270" height="54" rx="27" fill="#233632" stroke="#456259"/>
+  <text x="403" y="509" fill="#E8FFF4" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">9Router Advanced</text>
+  <rect x="772" y="146" width="368" height="320" rx="20" fill="#0C1513" stroke="#2B463D"/>
+  <text x="804" y="196" fill="#F3FFF8" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Lane Mapping</text>
+  <rect x="804" y="226" width="304" height="54" rx="14" fill="#152420"/>
+  <text x="828" y="261" fill="#9FC3B7" font-family="Segoe UI, Arial, sans-serif" font-size="22">Opus</text>
+  <text x="944" y="261" fill="#F3FFF8" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">→ Codex</text>
+  <rect x="804" y="294" width="304" height="54" rx="14" fill="#152420"/>
+  <text x="828" y="329" fill="#9FC3B7" font-family="Segoe UI, Arial, sans-serif" font-size="22">Sonnet</text>
+  <text x="944" y="329" fill="#F3FFF8" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">→ Gemini</text>
+  <rect x="804" y="362" width="304" height="54" rx="14" fill="#152420"/>
+  <text x="828" y="397" fill="#9FC3B7" font-family="Segoe UI, Arial, sans-serif" font-size="22">Haiku</text>
+  <text x="944" y="397" fill="#F3FFF8" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">→ Qwen</text>
+  <text x="804" y="447" fill="#6FD99D" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">free-forever</text>
+  <text x="937" y="447" fill="#8DB2A7" font-family="Segoe UI, Arial, sans-serif" font-size="22">for resilient fallback</text>
+</svg>

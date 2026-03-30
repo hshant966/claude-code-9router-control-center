@@ -1,0 +1,23 @@
+<svg width="1080" height="260" viewBox="0 0 1080 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="260" rx="20" fill="#0F1816"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="80" width="210" height="100" rx="18" fill="#162421" stroke="#2F4941"/>
+    <text x="79" y="122" fill="#F3FFF8" font-size="28" font-weight="700">Claude Code</text>
+    <text x="82" y="152" fill="#91B5A9" font-size="18">/model + sessions</text>
+    <rect x="315" y="80" width="210" height="100" rx="18" fill="#162421" stroke="#2F4941"/>
+    <text x="333" y="122" fill="#F3FFF8" font-size="28" font-weight="700">Control Center</text>
+    <text x="349" y="152" fill="#91B5A9" font-size="18">desktop + web</text>
+    <rect x="590" y="80" width="210" height="100" rx="18" fill="#162421" stroke="#2F4941"/>
+    <text x="654" y="122" fill="#F3FFF8" font-size="28" font-weight="700">9router</text>
+    <text x="643" y="152" fill="#91B5A9" font-size="18">routing + fallback</text>
+    <rect x="865" y="52" width="175" height="48" rx="14" fill="#182A25" stroke="#335046"/>
+    <text x="916" y="82" fill="#DDF8EE" font-size="20" font-weight="700">Codex</text>
+    <rect x="865" y="106" width="175" height="48" rx="14" fill="#182A25" stroke="#335046"/>
+    <text x="909" y="136" fill="#DDF8EE" font-size="20" font-weight="700">Gemini</text>
+    <rect x="865" y="160" width="175" height="48" rx="14" fill="#182A25" stroke="#335046"/>
+    <text x="924" y="190" fill="#DDF8EE" font-size="20" font-weight="700">Qwen</text>
+    <path d="M250 130H315" stroke="#55D784" stroke-width="4"/>
+    <path d="M525 130H590" stroke="#55D784" stroke-width="4"/>
+    <path d="M800 130H865" stroke="#55D784" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,78 +1,149 @@
-# Claude Code × 9Router Control Center
+<p align="center">
+  <img src="assets/hero.svg" alt="Claude Code × 9Router Control Center hero banner" width="100%" />
+</p>
 
-Run Claude Code through `9router` with two practical modes:
-- `9Router Auto` for automatic fallback via the `free-forever` combo
-- `9Router Advanced` for explicit lanes:
-  - `Opus` → Codex
-  - `Sonnet` → Gemini
-  - `Haiku` → Qwen
+<h1 align="center">Claude Code × 9Router Control Center</h1>
 
-Tagline:
+<p align="center">
+  <strong>One-click routing, account sync, and model lanes for Claude Code — local-first.</strong>
+</p>
 
-> Use Claude Code with `0 Rs / 0 $*` on the free-fallback lane, and switch to stronger routed models only when needed.
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.x-0F766E?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="Flask" src="https://img.shields.io/badge/flask-local_web_ui-111827?style=for-the-badge&logo=flask&logoColor=white">
+  <img alt="Tk" src="https://img.shields.io/badge/tk-desktop_ui-1F2937?style=for-the-badge">
+  <img alt="9router" src="https://img.shields.io/badge/9router-local_gateway-16A34A?style=for-the-badge">
+</p>
 
-\*Subject to your provider accounts, quotas, and `9router` configuration.
+<p align="center">
+  <strong>Zero-friction Claude Code routing:</strong> Auto fallback when you're broke, Advanced lanes when you're serious.
+</p>
 
-## What This Repo Does
+> Use Claude Code with `0 Rs / 0 $*` on the free-fallback lane, and switch to stronger routed models only when needed.  
+> \*Subject to your provider accounts, quotas, and `9router` configuration.
 
-- Starts and controls local `9router`
+## Why this repo exists
+
+Raw third-party gateway setups usually break in one of three ways:
+
+- the model picker becomes confusing
+- account rotation drifts away from the real router state
+- local workflow degrades into manual file edits and repeated restarts
+
+This repo fixes that with a thin local control surface over `9router`:
+
+- **`9Router Auto`** for automatic fallback via `free-forever`
+- **`9Router Advanced`** for clean model lanes inside Claude Code
+- **Pinned presets** when you want deterministic provider behavior
+- **Desktop + web frontends** sharing one backend so state stays aligned
+
+## What it does
+
+- Starts, stops, and restarts local `9router`
 - Switches Claude Code between router-backed presets
 - Syncs local Codex and Gemini accounts into `9router`
-- Provides both a desktop UI and a local web UI
-- Keeps Claude hook configuration stable while switching presets
+- Preserves Claude hook stability while switching configs
+- Gives you a realistic daily-driver workflow instead of a demo-only dashboard
 
 ## Architecture
+
+<p align="center">
+  <img src="assets/flow.svg" alt="Architecture flow diagram" width="100%" />
+</p>
 
 - `control_center_core.py` — shared backend logic
 - `desktop/claude-config-switcher.py` — Tk desktop app
 - `web/claude-config-switcher-web.py` — Flask web app
 - `scripts/run-desktop.sh` / `scripts/run-web.sh` — local launchers
 
-`9router` remains the routing brain. This control center is a local ops wrapper, not a replacement dashboard.
+`9router` remains the routing brain. This repo is a **local ops wrapper**, not a replacement router dashboard.
 
 ## Modes
 
 ### `9Router Auto`
-- Uses `free-forever`
-- Best for automatic fallback and resilience
+
+Best when you want the router to keep you moving.
+
+- Sets Claude Code to `free-forever`
+- Uses `9router` combo fallback for resilience
 - No fixed Opus/Sonnet/Haiku lane mapping
 
 ### `9Router Advanced`
+
+Best when you want Claude Code’s built-in `/model` flow to act like routed profiles.
+
 - `Opus` → `cx/gpt-5.4`
 - `Sonnet` → `gc/gemini-3-pro-preview`
 - `Haiku` → `qw/qwen3-coder-plus`
-- Best when you want to use Claude Code’s built-in `/model` menu as routed profiles
 
-### Pinned Presets
+### Pinned presets
+
 - `Codex`
 - `Gemini Bifrost`
 - `Qwen (Free)`
 - `OpenRouter`
 
-## Setup
+## Fast path
 
-1. Install Python 3
-2. Install dependencies:
-   - `pip install -r requirements.txt`
-3. Copy `.env.example` to `.env` and set your keys
-4. Make sure `9router` is installed and reachable on `http://127.0.0.1:20128`
-5. Run either:
-   - `bash scripts/run-desktop.sh`
-   - `bash scripts/run-web.sh`
+```bash
+git clone https://github.com/hshant966/claude-code-9router-control-center.git
+cd claude-code-9router-control-center
+cp .env.example .env
+pip install -r requirements.txt
+bash scripts/run-web.sh
+```
 
-## Security Notes
+Or:
 
-- Do not commit real API keys
-- Keep `9router` bound to localhost unless you know what you are doing
-- Treat `~/.codex`, `~/.gemini`, and `~/.9router/db.json` as sensitive
+```bash
+bash scripts/run-desktop.sh
+```
 
-## Practical Workflow
+Then:
 
-- Use `9Router Auto` when you want the router to keep you moving
-- Use `9Router Advanced` when you want explicit quality/speed lanes
-- Use pinned presets when you need deterministic provider behavior
-- Restart Claude Code after switching presets if model state looks stale
+1. make sure `9router` is running on `http://127.0.0.1:20128`
+2. pick `9Router Auto` or `9Router Advanced`
+3. restart Claude Code once
+4. work normally
 
-## Why This Exists
+## Account sync
 
-Claude Code works best with stable model semantics. `9router` works best as a routing and fallback layer. This repo bridges those two realities with a thin local control surface.
+Local source-of-truth folders:
+
+- `~/.codex/accounts/*`
+- `~/.gemini/accounts/*`
+
+Use **Sync Accounts** to push them into `~/.9router/db.json`, then let `9router` handle round-robin and fallback.
+
+## Security
+
+- never commit real API keys
+- keep `9router` bound to localhost unless you know exactly what you are doing
+- treat `~/.codex`, `~/.gemini`, and `~/.9router/db.json` as sensitive
+- this repo is local-first by design
+
+## Repo layout
+
+```text
+control_center_core.py
+desktop/
+web/
+scripts/
+test_*.py
+```
+
+## Practical daily workflow
+
+- use **`9Router Auto`** when you want automatic resilience
+- use **`9Router Advanced`** when you want intentional model choice
+- use pinned presets for strict provider behavior
+- restart Claude Code after switching presets if model state looks stale
+
+## What makes it different
+
+This is not a fake dashboard layered on top of another dashboard.
+
+It accepts the real boundary:
+
+- `9router` owns routing, fallback, round-robin, and provider policy
+- the control center owns local UX, switching, sync, and daily reliability
